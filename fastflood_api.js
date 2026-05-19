@@ -5,7 +5,7 @@ import https from 'node:https';
 function requestGeotiffFile(geotiffFileUrl) {
 
     return new Promise((resolve, reject) => {
-        https.get(geotiffFileUrl, (response) => {
+        const request = https.get(geotiffFileUrl, (response) => {
 
             if(response.statusCode !== 200) {
                 return reject(new Error(`Request failed with status ${response.statusCode}: ${response.statusMessage}`));
@@ -17,6 +17,10 @@ function requestGeotiffFile(geotiffFileUrl) {
             response.on('error', reject);
 
         }).on('error', reject);
+
+        request.setTimeout(300000, () => {
+            request.destroy(new Error('Request timed out'));
+        });
     });
 
 }
