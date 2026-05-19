@@ -2,10 +2,10 @@ import { Buffer } from 'node:buffer';
 import https from 'node:https';
 
 // Request the geoTIFF file resulting from the flood simulation
-function requestGeotiffFile(fileUrl) {
+function requestGeotiffFile(geotiffFileUrl) {
 
     return new Promise((resolve, reject) => {
-        https.get(fileUrl, (response) => {
+        https.get(geotiffFileUrl, (response) => {
 
             if(response.statusCode !== 200) {
                 return reject(new Error(`Request failed with status ${response.statusCode}: ${response.statusMessage}`));
