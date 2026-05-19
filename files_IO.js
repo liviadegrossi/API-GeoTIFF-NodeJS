@@ -1,4 +1,4 @@
-import fs from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'path';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'url';
@@ -19,7 +19,7 @@ async function writeGeotiffFile(geotiffBuffer){
 
     try {
         // writeFile resolves with undefined on success; thus, there is no status value
-        await fs.writeFile(filePath, geotiffBuffer);
+        await writeFile(filePath, geotiffBuffer);
         // returns the file's name in case writing it was successful
         return fileName; 
 
