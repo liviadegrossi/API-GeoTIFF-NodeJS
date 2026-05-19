@@ -4,6 +4,7 @@ import { exec } from 'child_process';
 import requestGeotiffFile from './fastflood_api';
 import writeGeotiffFile from './files_IO';
 
+const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 app.use(cors());
 
@@ -43,4 +44,8 @@ app.post('/geotiff', async(request, response) => {
 
         return response.status(500).send('Conversion produced no output');
     });
+});
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
