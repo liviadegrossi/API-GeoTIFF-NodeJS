@@ -2,8 +2,8 @@ import { writeFile } from 'node:fs/promises';
 import path from 'path';
 import { Buffer } from 'node:buffer';
 import { fileURLToPath } from 'url';
-import { INPUT_FILE_PREFIX } from '../constants.js';
-import { IGeotiffStorage } from './IGeotiffStorage.js';
+import { INPUT_FILE_PREFIX } from '../constants.js'; 
+import { IGeotiffStorage } from './IGeotiffStorage.ts';
 
 
 export class FilesystemStorage implements IGeotiffStorage {
@@ -13,7 +13,6 @@ export class FilesystemStorage implements IGeotiffStorage {
 
     async saveFile(geotiffBuffer: Buffer): Promise<string> {
 
-        // do I need to test it since the parameter's type is defined?
         if(!Buffer.isBuffer(geotiffBuffer)) {
             throw new TypeError('Invalid input');
         }
