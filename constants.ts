@@ -1,1 +1,0 @@
-export const INPUT_FILE_PREFIX = 'floodExtent_';
